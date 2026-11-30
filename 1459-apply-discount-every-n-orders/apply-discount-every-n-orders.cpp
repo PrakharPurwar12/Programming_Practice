@@ -1,0 +1,30 @@
+class Cashier {
+private:
+    int n;
+    int discount;
+    int customerCount;
+    unordered_map<int, int> priceMap;
+
+public:
+    Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
+        this->n = n;
+        this->discount = discount;
+        this->customerCount = 0;
+        for (int i = 0; i < products.size(); ++i) {
+            priceMap[products[i]] = prices[i];
+        }
+    }
+    
+    double getBill(vector<int> product, vector<int> amount) {
+        customerCount++;
+        long long subtotal = 0;
+        for (int i = 0; i < product.size(); ++i) {
+            subtotal += 1LL * amount[i] * priceMap[product[i]];
+        }
+        double total = static_cast<double>(subtotal);
+        if (customerCount % n == 0) {
+            total = total * (100.0 - discount) / 100.0;
+        }
+        return total;
+    }
+};
