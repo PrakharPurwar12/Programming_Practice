@@ -1,23 +1,23 @@
+#include<bits/stdc++.h>
+using namespace std;
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        vector<int> lastPos(256, -1);
-        
-        int maxLen = 0;
-        int left = 0;
-        
-        for (int right = 0; right < s.length(); right++) {
-            char currentChar = s[right];
+        int n = s.length();
 
-            if (lastPos[currentChar] >= left) {
-                left = lastPos[currentChar] + 1;
+        int maxLength = 0;
+        int left = 0;
+        unordered_set<char>seen;
+
+        for(int right=0; right<n; right++){
+
+            while(seen.find(s[right]) != seen.end()){
+                seen.erase(s[left]);
+                left++;
             }
-            
-            lastPos[currentChar] = right;
-            
-            maxLen = max(maxLen, right - left + 1);
+            seen.insert(s[right]);
+            maxLength = max(maxLength, right - left + 1);
         }
-        
-        return maxLen;
+        return maxLength;
     }
 };
