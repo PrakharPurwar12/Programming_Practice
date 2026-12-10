@@ -7,15 +7,14 @@ public:
 
         int maxLength = 0;
         int left = 0;
-        unordered_set<char>seen;
+        unordered_map<char,int>mp;
 
         for(int right=0; right<n; right++){
-
-            while(seen.find(s[right]) != seen.end()){
-                seen.erase(s[left]);
-                left++;
+            char ch = s[right];
+            if(mp.find(ch) != mp.end()){
+                left = max(left, mp[ch]+1);
             }
-            seen.insert(s[right]);
+            mp[ch] = right;
             maxLength = max(maxLength, right - left + 1);
         }
         return maxLength;
