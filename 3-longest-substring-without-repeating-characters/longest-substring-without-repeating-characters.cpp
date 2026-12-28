@@ -1,22 +1,23 @@
-#include<bits/stdc++.h>
-using namespace std;
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        int n = s.length();
+        int n = s.size();
+        set<char>st;
+        int i = 0, j = 0;
+        int max_str = 0;
 
-        int maxLength = 0;
-        int left = 0;
-        unordered_map<char,int>mp;
-
-        for(int right=0; right<n; right++){
-            char ch = s[right];
-            if(mp.find(ch) != mp.end()){
-                left = max(left, mp[ch]+1);
+        while(j<n){
+            if(st.find(s[j])== st.end()){
+                st.insert(s[j]);
+                max_str = max(max_str, j-i+1);
+                j++;
             }
-            mp[ch] = right;
-            maxLength = max(maxLength, right - left + 1);
+            else{
+                st.erase(s[i]);
+                i++;
+            }
+
         }
-        return maxLength;
+        return max_str;
     }
 };
