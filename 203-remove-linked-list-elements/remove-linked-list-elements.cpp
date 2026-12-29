@@ -14,10 +14,11 @@ public:
         ListNode* ans = new ListNode(0,head);
         ListNode* temp = ans;
         while(temp != nullptr){
-            while(temp->next!=nullptr && temp->next->val == val){
+            if(temp->next!=nullptr && temp->next->val == val){
                 temp->next = temp->next->next;
+            }else{
+                temp = temp->next;
             }
-            temp = temp->next;
         }
         ListNode* res = ans->next;
         delete ans;
